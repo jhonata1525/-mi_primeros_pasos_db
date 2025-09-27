@@ -1,0 +1,60 @@
+# Mi primer programa con pandas - Javier
+import pandas as pd # type: ignore
+
+print("¡Hola! Soy Javier y voy a crear mi primer DataFrame")
+
+# Crear datos de estudiantes
+estudiantes = {
+    'nombre': ['Javier', 'Carlos', 'Sofia', 'Ana'],
+    'semestre': [4, 3, 5, 2],
+    'carrera': ['Sistemas', 'Industrial', 'Sistemas', 'Civil'],
+    'edad': [20, 19, 22, 18]
+}
+# Crear el DataFrame
+df = pd.DataFrame(estudiantes)
+print("Mi primer DataFrame:")
+print(df) 
+
+print("\n" + "="*50)
+print("EXPLORANDO MI DATAFRAME")
+print("="*50)
+
+# Ver solo las primeras filas
+print("\nPrimeras 2 filas:")
+print(df.head(2))
+
+# Ver información general
+print("\nInformación del DataFrame:")
+print(df.info())
+
+# Ver solo una columna
+print("\nSolo los nombres:")
+print(df['nombre'])
+
+# Ver estadísticas de números
+print("\nEstadísticas de edad:")
+print(df['edad'].describe())
+
+print("\n" + "="*50)
+print("FILTRANDO Y MANIPULANDO DATOS")
+print("="*50)
+
+# Filtrar estudiantes de Sistemas
+print("\nEstudiantes de Sistemas:")
+sistemas = df[df['carrera'] == 'Sistemas']
+print(sistemas)
+
+# Estudiantes mayores de 19 años
+print("\nEstudiantes mayores de 19:")
+mayores = df[df['edad'] > 19]
+print(mayores)
+
+# Agregar una nueva columna
+df['año_nacimiento'] = 2024 - df['edad']
+print("\nDataFrame con año de nacimiento:")
+print(df)
+
+# Ordenar por edad
+print("\nOrdenado por edad:")
+df_ordenado = df.sort_values('edad')
+print(df_ordenado)
